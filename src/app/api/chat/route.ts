@@ -3,6 +3,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { readFile } from 'fs/promises';
 import path from 'path';
 import { CALENDAR_TIME_ZONE, CALENDAR_TIME_ZONE_LABEL } from '@/lib/calendarConfig';
+import { getCloudFocus } from '@/lib/cloudFocusStore';
+import { applyCloudFocus } from '@/lib/focusDocument';
 
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY! });
 
@@ -21,7 +23,11 @@ export async function POST(request: NextRequest) {
     }
 
     const documentPath = path.join(process.cwd(), 'data', 'document.txt');
-    const documentText = await readFile(documentPath, 'utf-8');
+    const [documentRaw, focus] = await Promise.all([
+      readFile(documentPath, 'utf-8'),
+      getCloudFocus(),
+    ]);
+    const documentText = applyCloudFocus(documentRaw, focus);
 
     // Inject today's date in the scheduling timezone so the LLM can resolve relative dates.
     const todayLabel = new Date().toLocaleDateString('en-US', {

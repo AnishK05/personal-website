@@ -1,14 +1,16 @@
-'use client';
-
 import Link from 'next/link';
 import GroupedExperienceCard from '@/components/GroupedExperienceCard';
+import { getCloudFocus } from '@/lib/cloudFocusStore';
 import { experiences } from '@/lib/experiences';
+
+export const dynamic = 'force-dynamic';
 
 const convergent = experiences.find(
   (experience) => experience.type === 'grouped' && experience.company === 'Texas Convergent'
 );
 
-export default function LeadershipPage() {
+export default async function LeadershipPage() {
+  const focus = await getCloudFocus();
   return (
     <div className="min-h-screen text-gray-100 p-8">
       <div className="max-w-4xl mx-auto">
@@ -34,8 +36,8 @@ export default function LeadershipPage() {
               roles={convergent.roles.map((role) => ({
                 title: role.title,
                 dateRange: role.dateRange,
-                bullets: role.bullets.technical,
-                skills: role.skills?.technical,
+                bullets: role.bullets[focus].technical,
+                skills: role.skills?.[focus].technical,
               }))}
             />
           )}
