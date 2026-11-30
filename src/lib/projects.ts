@@ -1,3 +1,5 @@
+import type { CloudFocus } from '@/lib/cloudFocus';
+
 export type ProjectLink = {
   label: string;
   href?: string;
@@ -17,6 +19,11 @@ export type Project = {
   links: ProjectLink[];
   badge?: string;
   associated?: boolean;
+  /** Google-facing description and skills. Omitted fields stay as written above. */
+  gcp?: {
+    description?: string;
+    skills?: string[];
+  };
 };
 
 export type ProjectSort = 'relevancy' | 'date';
@@ -111,6 +118,11 @@ export const projects: Project[] = [
     description:
       'Rebuilt Hornslink from scratch using React Native and Flask in direct collaboration with UT Austin, modernizing the application used by 50,000+ students to discover campus opportunities.',
     skills: ['Python', 'Flask', 'React Native', 'PostgreSQL', 'Amazon Aurora'],
+    gcp: {
+      description:
+        'Rebuilt Hornslink from scratch on GCP Compute Engine with OAuth, React Native, and Flask, in direct collaboration with UT Austin, modernizing the application used by 50,000+ students to discover campus opportunities.',
+      skills: ['Python', 'Flask', 'React Native', 'PostgreSQL', 'GCP Compute Engine', 'OAuth'],
+    },
     links: [{ label: 'See More', href: 'https://github.com/AnishK05/HerdUp' }],
     associated: true,
   },
@@ -239,6 +251,17 @@ export const projects: Project[] = [
     ],
   },
 ];
+
+/** The card data for the active cloud focus. The `gcp` override is not part of the card. */
+export function projectForFocus(project: Project, focus: CloudFocus): Project {
+  if (focus !== 'gcp' || !project.gcp) return project;
+  const { gcp, ...rest } = project;
+  return {
+    ...rest,
+    description: gcp.description ?? project.description,
+    skills: gcp.skills ?? project.skills,
+  };
+}
 
 function monthValue({ year, month }: ProjectMonth): number {
   return year * 12 + month;

@@ -1,80 +1,8 @@
-'use client';
-
 import Link from 'next/link';
+import { getCloudFocus } from '@/lib/cloudFocus';
+import { skillGroupsFor } from '@/lib/skills';
 
-const SKILL_GROUPS: { title: string; skills: string[] }[] = [
-  {
-    title: 'Languages',
-    skills: ['Python', 'Java', 'TypeScript', 'JavaScript', 'Go', 'SQL', 'Swift', 'C', 'HTML/CSS'],
-  },
-  {
-    title: 'Frameworks & Libraries',
-    skills: [
-      'Next.js',
-      'React.js',
-      'React Native',
-      'FastAPI',
-      'Flask',
-      'Spring Boot',
-      'Node.js',
-      'Tailwind CSS',
-      'Robot Operating System (ROS)',
-    ],
-  },
-  {
-    title: 'Data and Infra',
-    skills: [
-      'AWS Lambda',
-      'Amazon EC2',
-      'Amazon S3',
-      'Amazon CloudFront',
-      'Amazon CloudWatch',
-      'Amazon SQS',
-      'Amazon SNS',
-      'Amazon Aurora',
-      'API Gateways',
-      'Infrastructure as code (IaC)',
-      'gRPC',
-      'Apache Kafka',
-      'Redis',
-      'PostgreSQL',
-      'Docker',
-      'Kubernetes',
-      'Prometheus',
-      'Apache Arrow',
-      'Apache Parquet',
-    ],
-  },
-  {
-    title: 'Database & Cloud',
-    skills: [
-      'Amazon Web Services (AWS)',
-      'Google Cloud Platform (GCP)',
-      'Supabase',
-      'Firebase',
-      'Vercel',
-    ],
-  },
-  {
-    title: 'AI & ML',
-    skills: [
-      'Agentic AI',
-      'Retrieval Augmented Generation (RAG)',
-      'Tool Calling',
-      'Model Context Protocol (MCP)',
-      'TensorFlow',
-      'Keras',
-      'OpenCV',
-      'Computer Vision',
-      'NumPy',
-      'Pandas',
-    ],
-  },
-  {
-    title: 'Development Tools',
-    skills: ['Git', 'Linux', 'CI/CD', 'Postman', 'Posthog'],
-  },
-];
+export const dynamic = 'force-dynamic';
 
 function SkillPill({ skill }: { skill: string }) {
   return (
@@ -84,7 +12,10 @@ function SkillPill({ skill }: { skill: string }) {
   );
 }
 
-export default function SkillsPage() {
+export default async function SkillsPage() {
+  const focus = getCloudFocus();
+  const groups = skillGroupsFor(focus);
+
   return (
     <div className="min-h-screen text-gray-100 p-4 sm:p-8">
       <div className="max-w-6xl mx-auto">
@@ -98,7 +29,7 @@ export default function SkillsPage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-          {SKILL_GROUPS.map((group) => (
+          {groups.map((group) => (
             <div
               key={group.title}
               className="bg-gray-800/70 backdrop-blur-md rounded-lg p-4 sm:p-6 border border-gray-700/70 shadow-lg hover:shadow-xl transition-all duration-300 hover:border-gray-600/70"

@@ -1,6 +1,10 @@
+import type { CloudFocus } from '@/lib/cloudFocus';
 import type { ExperienceView } from '@/lib/experienceViews';
 
 export type CopyByView = Record<ExperienceView, string[]>;
+
+/** Same role, told for the Google-facing site or the original AWS-facing site. */
+export type FocusedCopy = Record<CloudFocus, CopyByView>;
 
 export type SingleExperience = {
   type: 'single';
@@ -8,8 +12,8 @@ export type SingleExperience = {
   title: string;
   dateRange: string;
   location: string;
-  bullets: CopyByView;
-  skills?: CopyByView;
+  bullets: FocusedCopy;
+  skills?: FocusedCopy;
 };
 
 export type GroupedExperience = {
@@ -19,25 +23,44 @@ export type GroupedExperience = {
   roles: {
     title: string;
     dateRange: string;
-    bullets: CopyByView;
-    skills?: CopyByView;
+    bullets: FocusedCopy;
+    skills?: FocusedCopy;
   }[];
 };
 
 export type Experience = SingleExperience | GroupedExperience;
 
-/** Fill all views with the same copy, optionally overriding specific views. */
-function copy(defaultItems: string[], overrides?: Partial<CopyByView>): CopyByView {
-  return {
+type CopyOverrides = Partial<CopyByView> & {
+  gcp?: Partial<CopyByView>;
+  aws?: Partial<CopyByView>;
+};
+
+/**
+ * Shared copy for both cloud focuses. Pass `gcp` or `aws` only where that
+ * version actually differs. Unset views fall back to `defaultItems`.
+ */
+function copy(defaultItems: string[], overrides?: CopyOverrides): FocusedCopy {
+  const shared: CopyByView = {
     technical: overrides?.technical ?? defaultItems,
     balanced: overrides?.balanced ?? defaultItems,
   };
+  return {
+    aws: {
+      technical: overrides?.aws?.technical ?? shared.technical,
+      balanced: overrides?.aws?.balanced ?? shared.balanced,
+    },
+    gcp: {
+      technical: overrides?.gcp?.technical ?? shared.technical,
+      balanced: overrides?.gcp?.balanced ?? shared.balanced,
+    },
+  };
 }
 
-function copySkills(defaultItems: string[]): CopyByView {
+function copySkills(awsItems: string[], gcpItems?: string[]): FocusedCopy {
+  const gcp = gcpItems ?? awsItems;
   return {
-    technical: defaultItems,
-    balanced: defaultItems,
+    aws: { technical: awsItems, balanced: awsItems },
+    gcp: { technical: gcp, balanced: gcp },
   };
 }
 
@@ -95,9 +118,24 @@ export const experiences: Experience[] = [
           "Helped resolve a SEV-1 Terraform outage (still not sure I should've been in that meeting)",
           'Under HashiCorp org',
         ],
+        gcp: {
+          technical: [
+            'Owned a production Go observability service (GCP Pub/Sub) and its Angular frontend, streamlining on-call triage',
+            'Engineered backend infra (core + collector service) to handle alarms and paging for 1,000+ engineers org-wide',
+            'Helped resolve a SEV-1 Terraform outage, tracing a CI/CD-bypassing UI regression; VP-estimated $1M+ risk mitigated',
+          ],
+          balanced: [
+            'Owned a production Go service on GCP Pub/Sub, plus the Angular frontend, for alarms and paging across 1,000+ engineers',
+            "Helped resolve a SEV-1 Terraform outage (still not sure I should've been in that meeting)",
+            'Under HashiCorp org',
+          ],
+        },
       }
     ),
-    skills: copySkills(['Go', 'JavaScript', 'Amazon SQS', 'Amazon SNS', 'CI/CD']),
+    skills: copySkills(
+      ['Go', 'JavaScript', 'Amazon SQS', 'Amazon SNS', 'CI/CD'],
+      ['Go', 'JavaScript', 'Angular', 'GCP Pub/Sub', 'CI/CD']
+    ),
   },
   {
     type: 'grouped',
@@ -136,7 +174,13 @@ export const experiences: Experience[] = [
             ],
           }
         ),
-        skills: copySkills(['Next.js', 'TypeScript', 'Amazon Web Services (AWS)', 'PostgreSQL', 'Agentic AI']),
+        skills: copySkills([
+          'Next.js',
+          'TypeScript',
+          'Amazon Web Services (AWS)',
+          'PostgreSQL',
+          'Agentic AI',
+        ]),
       },
       {
         title: 'Forge: Software Lead for REFIND (Local Austin Startup)',
@@ -170,9 +214,24 @@ export const experiences: Experience[] = [
               'Architected the database for heavy read traffic, obsessed over every UI detail',
               'Led a 12 person team, made too many corny jokes',
             ],
+            gcp: {
+              technical: [
+                "Rebuilt Hornslink, UT's official student org platform, from scratch on GCP Compute Engine with OAuth, React Native, and Flask for 50,000+ students",
+                'Added a Redis caching layer tuned for a 20:1 read/write ratio, cutting p95 query latency from 400ms to 90ms',
+                'Coordinated a 12-member technical team across system architecture, database design, and scalability engineering',
+              ],
+              balanced: [
+                "Rebuilt Hornslink, UT Austin's official platform for discovering student organizations, from scratch on GCP Compute Engine for 50,000 students",
+                'Architected the database for heavy read traffic, obsessed over every UI detail',
+                'Led a 12 person team, made too many corny jokes',
+              ],
+            },
           }
         ),
-        skills: copySkills(['Python', 'Flask', 'React Native', 'PostgreSQL', 'Amazon Aurora']),
+        skills: copySkills(
+          ['Python', 'Flask', 'React Native', 'PostgreSQL', 'Amazon Aurora'],
+          ['Python', 'Flask', 'React Native', 'PostgreSQL', 'GCP Compute Engine', 'OAuth']
+        ),
       },
       {
         title: 'Build Teams: Software Engineer for SafeStep',
@@ -231,19 +290,46 @@ export const experiences: Experience[] = [
           'Wrote the entire codebase',
           '15 enterprise clients, $250,000 in grants/credits, and $25,000 won in pitch competitions',
         ],
+        gcp: {
+          technical: [
+            'Launched an agentic AI assistant for less tech savvy users; 15 enterprise partners, $250K in data credits, $25K awards',
+            'Built the mobile assistant architecture on a Gemini ReAct loop, interpreting live UI state for step-by-step guidance',
+            'Designed runtime coordinating tool-calling and voice I/O via Gemini API, Google TTS, OAuth, GCP, and PostgreSQL',
+          ],
+          balanced: [
+            'Launched a screen-aware mobile AI assistant on a Gemini ReAct loop that guides you through any task on your phone in real time',
+            'Wrote the entire codebase',
+            '15 enterprise clients, $250,000 in grants/credits, and $25,000 won in pitch competitions',
+          ],
+        },
       }
     ),
-    skills: copySkills([
-      'Agentic AI',
-      'Swift',
-      'Java',
-      'Python',
-      'FastAPI',
-      'PostgreSQL',
-      'Model Context Protocol (MCP)',
-      'Tool Calling',
-      'Amazon EC2',
-    ]),
+    skills: copySkills(
+      [
+        'Agentic AI',
+        'Swift',
+        'Java',
+        'Python',
+        'FastAPI',
+        'PostgreSQL',
+        'Model Context Protocol (MCP)',
+        'Tool Calling',
+        'Amazon EC2',
+      ],
+      [
+        'Agentic AI',
+        'Swift',
+        'Java',
+        'Python',
+        'FastAPI',
+        'PostgreSQL',
+        'Model Context Protocol (MCP)',
+        'Tool Calling',
+        'Gemini API',
+        'Google TTS',
+        'GCP',
+      ]
+    ),
   },
   {
     type: 'single',
@@ -261,9 +347,22 @@ export const experiences: Experience[] = [
           'Built Python + React systems and AWS pipelines, turning 5M+ drone images per client into 3D inspection models',
           'Slept on a couch for 5 weeks',
         ],
+        gcp: {
+          technical: [
+            'Transformed drone imagery into interactive 3D inspection models for site managers using Python + React systems',
+            'Scaled GCP Cloud Run functions and Cloud Storage to process 5M+ drone images per client for large-scale infrastructure analysis',
+          ],
+          balanced: [
+            'Built Python + React systems and GCP pipelines, turning 5M+ drone images per client into 3D inspection models',
+            'Slept on a couch for 5 weeks',
+          ],
+        },
       }
     ),
-    skills: copySkills(['Python', 'React.js', 'Amazon S3', 'Amazon CloudFront', 'AWS Lambda']),
+    skills: copySkills(
+      ['Python', 'React.js', 'Amazon S3', 'Amazon CloudFront', 'AWS Lambda'],
+      ['Python', 'React.js', 'GCP Cloud Run', 'GCP Cloud Storage']
+    ),
   },
   {
     type: 'single',
