@@ -3,7 +3,6 @@
 import { useState, useEffect } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { Suspense } from 'react';
-import { cloudFocusLabel, isCloudFocus, type CloudFocus } from '@/lib/cloudFocus';
 
 function PrivatePageContent() {
   const searchParams = useSearchParams();
@@ -14,9 +13,6 @@ function PrivatePageContent() {
   const [loading, setLoading] = useState(false);
   const [statusMessage, setStatusMessage] = useState('');
   const [connectionMessage, setConnectionMessage] = useState('');
-  const [focus, setFocus] = useState<CloudFocus>('gcp');
-  const [focusMessage, setFocusMessage] = useState('');
-  const [savingFocus, setSavingFocus] = useState(false);
 
   useEffect(() => {
     const authParam = searchParams.get('auth');
@@ -40,7 +36,6 @@ function PrivatePageContent() {
         setAuthorized(true);
         setConnected(data.connected);
         setConnectionMessage(data.message ?? '');
-        if (isCloudFocus(data.focus)) setFocus(data.focus);
       } else {
         setAuthError('Incorrect password.');
       }
@@ -48,36 +43,6 @@ function PrivatePageContent() {
       setAuthError('Something went wrong. Try again.');
     } finally {
       setLoading(false);
-    }
-  };
-
-  const handleFocusChange = async (next: CloudFocus) => {
-    if (next === focus || savingFocus) return;
-    setSavingFocus(true);
-    setFocusMessage('');
-
-    try {
-      const res = await fetch('/api/private/focus', {
-        method: 'POST',
-        headers: {
-          'content-type': 'application/json',
-          'x-private-password': password,
-        },
-        body: JSON.stringify({ focus: next }),
-      });
-      const data = await res.json();
-
-      if (!res.ok || !data.authorized) {
-        setFocusMessage(data.message ?? data.error ?? 'Could not save that switch.');
-        return;
-      }
-
-      if (isCloudFocus(data.focus)) setFocus(data.focus);
-      setFocusMessage(data.message ?? `Visitors now see the ${cloudFocusLabel(next)} version.`);
-    } catch {
-      setFocusMessage('Could not save that switch.');
-    } finally {
-      setSavingFocus(false);
     }
   };
 
@@ -112,7 +77,7 @@ function PrivatePageContent() {
 
   return (
     <div className="min-h-screen bg-gray-950 flex items-center justify-center">
-      <div className="bg-gray-900 border border-gray-700 rounded-2xl p-8 w-full max-w-md shadow-xl space-y-6">
+      <div className="bg-gray-900 border border-gray-700 rounded-2xl p-8 w-full max-w-sm shadow-xl space-y-6">
         <h1 className="text-gray-100 text-xl font-semibold">Admin Panel</h1>
 
         {statusMessage && (
@@ -154,36 +119,6 @@ function PrivatePageContent() {
         >
           {connected ? 'Re-authenticate' : 'Connect Google Calendar'}
         </a>
-
-        <div className="border-t border-gray-700 pt-6 space-y-3">
-          <div>
-            <p className="text-gray-100 text-sm font-medium">Site focus</p>
-            <p className="text-gray-400 text-xs mt-0.5">
-              Google is the team-matching copy: GCP on IBM, Hornslink, HeyEVA, and Anvil, and a Google-leaning skills page. AWS is the original. This switches what visitors see. Both versions stay in the codebase.
-            </p>
-          </div>
-          <div className="grid grid-cols-2 gap-2">
-            {(['gcp', 'aws'] as const).map((option) => {
-              const selected = focus === option;
-              return (
-                <button
-                  key={option}
-                  type="button"
-                  disabled={savingFocus}
-                  onClick={() => handleFocusChange(option)}
-                  className={`py-2 rounded-lg text-sm font-medium transition-colors disabled:opacity-50 ${
-                    selected
-                      ? 'bg-blue-700 text-white'
-                      : 'bg-gray-800 text-gray-300 border border-gray-600 hover:bg-gray-700'
-                  }`}
-                >
-                  {cloudFocusLabel(option)}
-                </button>
-              );
-            })}
-          </div>
-          {focusMessage && <p className="text-gray-400 text-xs">{focusMessage}</p>}
-        </div>
       </div>
     </div>
   );

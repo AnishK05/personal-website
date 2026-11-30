@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { getCloudFocus } from '@/lib/cloudFocusStore';
+import { getCloudFocus } from '@/lib/cloudFocus';
 import { skillGroupsFor } from '@/lib/skills';
 
 export const dynamic = 'force-dynamic';
@@ -13,7 +13,7 @@ function SkillPill({ skill }: { skill: string }) {
 }
 
 export default async function SkillsPage() {
-  const focus = await getCloudFocus();
+  const focus = getCloudFocus();
   const groups = skillGroupsFor(focus);
 
   return (

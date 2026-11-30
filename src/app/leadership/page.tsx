@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import GroupedExperienceCard from '@/components/GroupedExperienceCard';
-import { getCloudFocus } from '@/lib/cloudFocusStore';
+import { getCloudFocus } from '@/lib/cloudFocus';
 import { experiences } from '@/lib/experiences';
 
 export const dynamic = 'force-dynamic';
@@ -10,7 +10,7 @@ const convergent = experiences.find(
 );
 
 export default async function LeadershipPage() {
-  const focus = await getCloudFocus();
+  const focus = getCloudFocus();
   return (
     <div className="min-h-screen text-gray-100 p-8">
       <div className="max-w-4xl mx-auto">
