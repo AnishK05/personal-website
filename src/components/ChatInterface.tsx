@@ -370,7 +370,7 @@ export default function ChatInterface({ onQuickAction }: ChatInterfaceProps) {
             Hi there, I&apos;m Anish! <span className="inline-block animate-[wave_1s_ease-in-out_infinite]">👋</span>
           </h1>
           <p className="text-gray-400 mb-8 max-w-md">
-            Glad you found your way here, thanks for stumbling along! I&apos;m a Computer science student at UT Austin. Currently working on scalable backend systems, agentic AI, and owning products from infra to UI. Feel free to check out my experiences, projects, or anything else. Also, say hi to bubbly!!
+            Glad you found your way here, thanks for stumbling along! I&apos;m a Computer science student at UT Austin. Currently working on scalable fullstack systems, agentic AI, and owning products from infra to UI. Feel free to check out my experiences, projects, or anything else. Also, say hi to bubbly!!
           </p>
 
           {/* Social Media Links */}
