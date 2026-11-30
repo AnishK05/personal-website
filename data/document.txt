@@ -15,7 +15,7 @@ Amazon is done. I interned in Seattle for Summer 2026 (May–Aug) and I am back 
 Right now I am:
 - President of Texas Convergent, UT Austin's largest CS and entrepreneurship organization
 - Taking Data Warehousing and Cloud Computing
-- Building side projects in scalable backend infrastructure
+- Building side projects in scalable fullstack systems
 - A Teaching Assistant (TA) for CS 109 (Think Lab)
 
 I am a Computer Science major with a Business minor at UT Austin (Aug 2024 – May 2028). I care about software engineering, agentic AI / AI/ML, robotics, and owning products from infra to UI.
