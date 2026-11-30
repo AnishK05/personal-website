@@ -163,9 +163,6 @@ export const projects: Project[] = [
     description:
       "Revamped the org's website in Next.js. Replaced a fragmented Google Suite workflow with an internal portal for applications, reviews, attendance, and numerous org-wide logistics.",
     skills: ['Next.js', 'TypeScript', 'AWS', 'PostgreSQL'],
-    gcp: {
-      skills: ['Next.js', 'TypeScript', 'PostgreSQL'],
-    },
     links: [
       { label: 'See Website', href: 'https://txconvergent.org' },
       { label: 'See Portal', href: 'https://portal.txconvergent.org' },

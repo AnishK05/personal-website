@@ -155,11 +155,7 @@ Balanced:
 - Modernized a 3-year-old curriculum + revamped the entire website
 - Our google suite got too messy, so shipped an internal portal now used org-wide to handle applications, forms, attendance, and everything in between
 
-[[focus:aws]]
 Skills: Next.js, TypeScript, Amazon Web Services (AWS), PostgreSQL, Agentic AI
-[[focus:gcp]]
-Skills: Next.js, TypeScript, PostgreSQL, Agentic AI
-[[/focus]]
 
 Story:
 This was the role before President. I led all technical initiatives, was the youngest officer on the board, reworked a stale curriculum around modern AI systems, rebuilt the public site, and shipped the internal portal because Google Suite had gotten too messy. If someone asks about engineering leadership in Convergent, this is that chapter.
@@ -440,11 +436,7 @@ Texas Convergent: Website & Portal
 Mar 2026 - Present
 Associated with Engineering Chair experience.
 Revamped the org's website in Next.js. Replaced a fragmented Google Suite workflow with an internal portal for applications, reviews, attendance, and numerous org-wide logistics.
-[[focus:aws]]
 Skills: Next.js, TypeScript, AWS, PostgreSQL
-[[focus:gcp]]
-Skills: Next.js, TypeScript, PostgreSQL
-[[/focus]]
 Website: https://txconvergent.org
 Portal: https://portal.txconvergent.org
 

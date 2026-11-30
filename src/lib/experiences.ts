@@ -174,10 +174,13 @@ export const experiences: Experience[] = [
             ],
           }
         ),
-        skills: copySkills(
-          ['Next.js', 'TypeScript', 'Amazon Web Services (AWS)', 'PostgreSQL', 'Agentic AI'],
-          ['Next.js', 'TypeScript', 'PostgreSQL', 'Agentic AI']
-        ),
+        skills: copySkills([
+          'Next.js',
+          'TypeScript',
+          'Amazon Web Services (AWS)',
+          'PostgreSQL',
+          'Agentic AI',
+        ]),
       },
       {
         title: 'Forge: Software Lead for REFIND (Local Austin Startup)',
